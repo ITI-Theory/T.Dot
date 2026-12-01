@@ -172,7 +172,11 @@ do_copilot_start() {
     head -n 40 "$repo/docs/agent/CURRENT.md"
   fi
   chat="$(_hal_latest_chat)"
-  if [[ -n "$chat" ]]; then
+  # USC's start (U ISS-147): its state, the procedures, the chat's real end (the author's last prompts and the last
+  # full answer), and the rule files changed since this session began; the raw tail only if U or python is missing
+  if [[ -f "$ITI/U/sherlock/usc.py" ]] && command -v python >/dev/null 2>&1; then
+    PYTHONIOENCODING=utf-8 python "$ITI/U/sherlock/usc.py" start ${chat:+--chat "$chat"} || true
+  elif [[ -n "$chat" ]]; then
     section "ACTIVE CHAT (last 60 lines of Me/chats/Inbox/$(basename "$chat"))"
     tail -n 60 "$chat"
   fi
